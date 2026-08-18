@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}تم استلام طلب الوثيقة{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h2>تم استلام طلب وثيقة التأمين</h2>
+    </div>
+
+    <div class="section">
+      <p>رقم الطلب: <strong>{{ application_id }}</strong></p>
+      <p>اسم الوثيقة: <strong>{{ policy_name }}</strong></p>
+    </div>
+
+    <div class="actions">
+      <a href="{{ url_for('eligibility_form',
+                          application_id=application_id,
+                          policy_id=policy_id) }}"
+         class="btn btn-primary">
+        متابعة: تحقق الأهلية
+      </a>
+
+<a href="{{ url_for('approvals_home') }}" class="btn btn-secondary">
+        العودة للرئيسية
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

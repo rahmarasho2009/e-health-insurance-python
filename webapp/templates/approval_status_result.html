@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>Approval Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/approval_status.css') }}">
+</head>
+<body>
+<div class="page-wrap">
+   <div class="status-card">
+  <div class="status-header">Approval Status</div>
+
+  <div class="grid-row">
+    <div class="label">Patient file number</div>
+    <div class="value">{{ approval.patient_file_no }}</div>
+    <div class="label">*Transaction type</div>
+    <div class="value">{{ approval.transaction_type }}</div>
+    <div class="label">Approval type</div>
+    <div class="value">{{ approval.approval_type }}</div>
+  </div>
+
+  <div class="grid-row">
+    <div class="label">Policy number</div>
+    <div class="value">{{ approval.policy_number }}</div>
+    <div class="label">Member ID</div>
+    <div class="value">{{ approval.member_id }}</div>
+    <div class="label">Department</div>
+    <div class="value">{{ approval.department }}</div>
+  </div>
+
+  <div class="grid-row">
+    <div class="label">Gender</div>
+    <div class="value">{{ approval.gender }}</div>
+    <div class="label">Visit type</div>
+    <div class="value">{{ approval.visit_type }}</div>
+    <div class="label">Nationality</div>
+    <div class="value">{{ approval.nationality }}</div>
+  </div>
+
+  <div class="section-title">Diagnosis code</div>
+  <div class="single-value">{{ approval.diagnosis_code }}</div>
+
+  <div class="section-title">*Description</div>
+  <div class="single-value">{{ approval.diagnosis_description }}</div>
+
+  <div class="section-title">Total Request cost (All sevice)</div>
+  <div class="single-value">{{ approval.total_cost }}</div>
+
+  <div class="section-title">*Provider Additional Detailed information</div>
+  <div class="single-value">{{ approval.provider_additional_info or 'null' }}</div>
+
+  <div class="bottom-status">
+    <div>
+      <div class="small-title">Approval status</div>
+      <div class="approved">APPROVED</div>
+    </div>
+    <div>
+      <div class="small-title">Approval Reference Number</div>
+      <div class="ref-value">{{ approval.approval_id }}</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a href="{{ url_for('approval_detail_form') }}" class="btn">Back</a>
+  </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}تقرير صلاحية البطاقة{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doc_forms.css') }}">
+
+<div class="doc-page">
+    <div class="doc-wrapper">
+        <div class="doc-header">
+            <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="صلاحية البطاقة" class="doc-banner">
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-section-title">تقرير صلاحية البطاقة</div>
+
+            <div class="form-grid-rtl">
+                <label>اسم صاحب البطاقة</label>
+                <input type="text" value="{{ row.patient_name }}" readonly>
+
+                <label>رقم الهوية / الإقامة</label>
+                <input type="text" value="{{ row.id_number }}" readonly>
+
+                <label>رقم البطاقة</label>
+                <input type="text" value="{{ row.card_no }}" readonly>
+
+                <label>اسم الشركة</label>
+                <input type="text" value="{{ row.company_name }}" readonly>
+
+                <label>من</label>
+                <input type="text" value="{{ row.start_date }}" readonly>
+
+                <label>إلى</label>
+                <input type="text" value="{{ row.end_date }}" readonly>
+            </div>
+
+            <div class="doc-actions">
+                <button type="button" class="doc-btn" onclick="window.print()">طباعة</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

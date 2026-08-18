@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}إضافة معال{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doc_forms.css') }}">
+
+<div class="doc-page">
+    <div class="doc-wrapper">
+        <div class="doc-header">
+            <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="إضافة معال" class="doc-banner">
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-section-title">الإضافة</div>
+
+            <form method="POST" action="{{ url_for('dependent_form', company_id=company_id) if company_id is defined else url_for('dependent_form') }}">
+                <div class="form-grid-rtl">
+                    <label>اسم المؤمن له</label>
+                    <input type="text" name="insured_name">
+
+                    <label>اسم المعال</label>
+                    <input type="text" name="dependent_name">
+
+                    <label>صلة القرابة</label>
+                    <select name="relationship">
+                        <option value="">-- اختر --</option>
+                        <option value="spouse">زوج/زوجة</option>
+                        <option value="son">ابن</option>
+                        <option value="daughter">ابنة</option>
+                        <option value="father">أب</option>
+                        <option value="mother">أم</option>
+                        <option value="other">أخرى</option>
+                    </select>
+
+                    <label>تاريخ الميلاد</label>
+                    <input type="date" name="birth_date">
+
+                    <label>رقم الهوية / الإقامة</label>
+                    <input type="text" name="id_number">
+
+                    <label>الجنس</label>
+                    <select name="gender">
+                        <option value="">-- اختر --</option>
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+
+                    <label>رقم الجوال</label>
+                    <input type="text" name="mobile">
+
+                    <label>ملاحظات</label>
+                    <input type="text" name="notes">
+                </div>
+
+                <div class="doc-actions">
+                    <button type="submit" class="doc-btn">حفظ</button>
+                    <button type="reset" class="doc-btn secondary">مسح</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}إرسال موافقة{% endblock %}
+{% block header_title %}Approval submission{% endblock %}
+
+{% block content %}
+<div style="color: #fff;">
+    <form>
+        <div style="margin-bottom: 20px;">
+            <label>Selecet payer</label>
+            <select>
+                {% for p in payers %}
+                    <option value="{{ p }}">{{ p }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label>Approval type</label>
+            <select>
+                {% for t in approval_types %}
+                    <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Next</button>
+    </form>
+</div>
+{% endblock %}

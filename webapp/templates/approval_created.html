@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Approval Created</title>
+</head>
+<body>
+    <h2>Approval created successfully</h2>
+    <p>Reference Number: <strong>{{ approval_id }}</strong></p>
+    <a href="{{ url_for('approval_detail_form') }}">Go to Approval Details</a>
+<a href="{{ url_for('approval_detail_form') }}?reference_number={{ approval_id }}">
+    Go to Approval Details
+</a>
+</body>
+</html>

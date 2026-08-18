@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}وثيقة التجديد{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doc_forms.css') }}">
+
+<div class="doc-page">
+    <div class="doc-wrapper">
+        <div class="doc-header">
+            <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="وثيقة التجديد" class="doc-banner">
+        </div>
+
+        <div class="doc-card">
+            <div class="doc-section-title">التجديد</div>
+
+            <form method="POST" action="{{ url_for('renewal_form', company_id=company_id) if company_id is defined else url_for('renewal_form') }}">
+                <div class="form-grid-rtl">
+                    <label>رقم البوليصة</label>
+                    <input type="text" name="policy_number">
+
+                    <label>اسم المؤمن له</label>
+                    <input type="text" name="insured_name">
+
+                    <label>رقم الهوية / الإقامة</label>
+                    <input type="text" name="id_number">
+
+                    <label>رقم الجوال</label>
+                    <input type="text" name="mobile">
+
+                    <label>تاريخ بداية التجديد</label>
+                    <input type="date" name="start_date">
+
+                    <label>تاريخ نهاية التجديد</label>
+                    <input type="date" name="end_date">
+
+                    <label>نوع الوثيقة</label>
+                    <select name="policy_type">
+                        <option value="">-- اختر --</option>
+                        <option value="individual">أفراد</option>
+                        <option value="group">مجموعات</option>
+                        <option value="family">عائلية</option>
+                    </select>
+
+                    <label>ملاحظات</label>
+                    <input type="text" name="notes">
+                </div>
+
+                <div class="doc-actions">
+                    <button type="submit" class="doc-btn">حفظ</button>
+                    <button type="reset" class="doc-btn secondary">مسح</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

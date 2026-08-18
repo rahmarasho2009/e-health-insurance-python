@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}{{ company.name }}{% endblock %}
+
+{% block content %}
+<div class="company-details-container">
+
+    <div class="company-header">
+        {% if company.logo_url %}
+        <img src="{{ company.logo_url }}" alt="{{ company.name }}" class="company-logo">
+        {% endif %}
+        <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="طبيب عائلة" class="header-image">
+    </div>
+
+    <div class="company-description">
+        <h1>{{ company.name }}</h1>
+        <p>{{ company.description }}</p>
+    </div>
+
+    <div class="products-section">
+        <h2>منتجات التأمين </h2>
+
+        {% set seen_products = {} %}
+        {% for item in products_with_policies %}
+            {% if item.product.name not in seen_products %}
+                {% set _ = seen_products.update({item.product.name: true}) %}
+
+                <div class="product-card">
+                    <h3>{{ item.product.name }}</h3>
+                    <p class="product-category">
+                        نوع البرنامج: {{ item.product.category or "غير محدد" }}
+                    </p>
+
+                    <div class="policies-grid">
+                        {% for policy in item.policies %}
+                        <div class="policy-card">
+                            <h4>{{ policy.name }}</h4>
+                            <div class="policy-meta">
+                                <span>العميل:
+                                    {% if policy.segment == "INDIVIDUAL" %}أفراد
+                                    {% elif policy.segment == "GROUP" %}مجموعات
+                                    {% else %}عائلات{% endif %}</span>
+                                <span>القسط: {{ policy.base_premium or "اتفاق خاص" }} {{ policy.currency or "SAR" }}</span>
+                            </div>
+                            <a href="{{ url_for('apply_policy', policy_id=policy.policy_id) }}" class="apply-btn">التقديم الآن</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="product-card">
+            <h3>وثائق إضافية</h3>
+            <p class="product-category">خدمات خاصة داخل الشركة التأمينية</p>
+
+            <div class="policies-grid">
+                <div class="policy-card">
+                    <h4>وثيقة التجديد</h4>
+                    <div class="policy-meta">
+                        <span>تجديد وثيقة التأمين الحالية</span>
+                        <span>مناسبة للمؤمن عليهم الحاليين</span>
+                    </div>
+                    <a href="{{ url_for('renewal_form', company_id=company.company_id) }}" class="apply-btn">التقديم الآن</a>
+                </div>
+
+                <div class="policy-card">
+                    <h4>وثيقة إضافة معال</h4>
+                    <div class="policy-meta">
+                        <span>إضافة معال جديد إلى الوثيقة</span>
+                        <span>للمستفيدين التابعين</span>
+                    </div>
+                    <a href="{{ url_for('dependent_form', company_id=company.company_id) }}" class="apply-btn">التقديم الآن</a>
+                </div>
+
+                <div class="policy-card">
+                    <h4>صلاحية البطاقة</h4>
+                    <div class="policy-meta">
+                    </div>
+                    <a href="{{ url_for('card_validity_form', company_id=company.company_id) }}" class="apply-btn">بحث</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-section">
+        <a href="{{ url_for('list_companies') }}" class="back-btn">← قائمة الشركات</a>
+    </div>
+
+</div>
+
+.<style>
+
+.company-details-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.company-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    height: 250px;
+}
+.company-logo {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    max-width: 110px !important;
+    height: auto;
+    border-radius: 8px;
+    z-index: 10;
+}
+.header-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.company-description {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f8ff, #e6f3ff);
+    border-radius: 12px;
+}
+.company-description h1 { color: #1e3a8a; margin: 0 0 15px 0; font-size: 2.2rem; }
+.company-description p { font-size: 1.1rem; color: #374151; line-height: 1.7; }
+.products-section h2 { text-align: center; color: #1e3a8a; margin-bottom: 30px; font-size: 1.6rem; }
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+}
+.product-card h3 { color: #1e40af; margin: 0 0 15px 0; font-size: 1.4rem; }
+.product-category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+.policies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.policy-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.policy-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.policy-card h4 { color: #0f172a; margin: 0 0 12px 0; font-size: 1.1rem; }
+.policy-meta { margin-bottom: 15px; }
+.policy-meta span { display: block; font-size: 0.9rem; color: #64748b; margin-bottom: 5px; }
+.apply-btn {
+    display: block;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.apply-btn:hover { background: linear-gradient(135deg, #059669, #047857); transform: scale(1.02); }
+.back-section { text-align: center; margin-top: 30px; }
+.back-btn {
+    color: #3b82f6;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.back-btn:hover { text-decoration: underline; color: #1d4ed8; }
+@media (max-width: 768px) {
+    .policies-grid { grid-template-columns: 1fr; }
+    .company-logo { max-width: 90px; }
+}
+  </style>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}الشاشة الرئيسية{% endblock %}
+
+{% block content %}
+
+<div class="main-layout">
+
+    <aside class="side-menu-panel">
+        <div class="side-image">
+            <img src="{{ url_for('static', filename='img/link_logo_header_small.png') }}" alt="Logo" class="side-logo-img">
+        </div>
+
+        <nav class="side-buttons">
+            <a href="{{ url_for('eligibility_form') }}" class="side-btn">Eligibility</a>
+            <a href="{{ url_for('approvals_home') }}" class="side-btn">Approval</a>
+            <a href="{{ url_for('claim_select_type') }}" class="side-btn">claims</a>
+        </nav>
+    </aside>
+
+    <section class="main-panel">
+
+        <div class="top-buttons-row">
+            <a href="{{ url_for('logout') }}" class="top-btn">logout</a>
+            <button class="top-btn">Contact us</button>
+            <button class="top-btn">Home</button>
+        </div>
+
+        <div class="welcome-strip">
+            Welcome supp user <span class="user-name">{{ user.username }}</span> // Royall Care Hospital
+        </div>
+
+        <div class="main-greeting">
+            <span>link portal</span>
+            <span>مرحباً بك {{ user.username }}</span>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

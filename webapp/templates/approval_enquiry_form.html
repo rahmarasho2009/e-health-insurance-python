@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Approval enquiry{% endblock %}
+
+{% block content %}
+<div class="main-layout">
+
+  <nav class="side-buttons">
+    <a href="{{ url_for('eligibility_form') }}" class="side-btn">Eligibility</a>
+    <a href="{{ url_for('approvals_home') }}" class="side-btn">Approval submission</a>
+    <a href="{{ url_for('approval_enquiry_form') }}" class="side-btn active">Approval enquiry</a>
+    <a href="{{ url_for('claim_select_type') }}" class="side-btn">Claims</a>
+  </nav>
+
+  <div class="content-area">
+    <div class="approval-page" style="text-align:center;">
+      <div class="approval-card">
+        <div class="approval-header">
+          <h1 style="margin-bottom:10px;">Approval enquiry</h1>
+          <p>Please choose enquiry type</p>
+        </div>
+<div class="approval-types-grid" style="margin-top:20px;">
+  <a class="approval-type-box" href="{{ url_for('approval_summary_form') }}">
+    Approval summary enquiry
+  </a>
+  <a class="approval-type-box" href="{{ url_for('approval_detail_form') }}">
+    Approval detail enquiry
+  </a>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>شركات التأمين</h2>
+
+{% if companies %}
+  {% for c in companies %}
+    <div class="company-card">
+        <h3>{{ c[1] }}</h3>   {# name #}
+        <p>{{ c[3] }}</p>     {# description #}
+<a href="{{ url_for('company_details', company_id=c[0]) }}">
+            عرض التفاصيل
+        </a>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>لا توجد شركات تأمين مسجلة حالياً.</p>
+{% endif %}
+{% endblock %}

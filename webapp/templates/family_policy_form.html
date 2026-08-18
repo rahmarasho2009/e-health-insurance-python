@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}طلب وثيقة تأمين عائلي{% endblock %}
+
+{% block content %}
+<div class="policy-holder-container">
+    <div class="policy-holder-header">
+        <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="عائلة" class="policy-holder-image">
+        <div>
+            {% if policy_name %}
+            <p class="selected-policy"><strong>{{ policy_name }}</strong></p>
+            {% endif %}
+            <h2>طلب وثيقة تأمين عائلي (استمارة المعال)</h2>
+        </div>
+    </div>
+
+    {% if errors %}
+    <div class="alert-danger">
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- القسم 1: بيانات صاحب الوثيقة والمعال -->
+        <div class="section-box">
+            <h3>البيانات الأساسية</h3>
+
+            <div class="form-row">
+                <label for="policyholder_name">اسم العامل صاحب الوثيقة *</label>
+                <input type="text" id="policyholder_name" name="policyholder_name"
+                       value="{{ form.get('policyholder_name', '') }}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="dependent_name">اسم المعال</label>
+                <input type="text" id="dependent_name" name="dependent_name"
+                       value="{{ form.get('dependent_name', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="relationship">صفة القرابة</label>
+                <select id="relationship" name="relationship">
+                    <option value="">-- اختر --</option>
+                    <option value="spouse" {% if form.get('relationship') == 'spouse' %}selected{% endif %}>زوج / زوجة</option>
+                    <option value="son" {% if form.get('relationship') == 'son' %}selected{% endif %}>ابن</option>
+                    <option value="daughter" {% if form.get('relationship') == 'daughter' %}selected{% endif %}>ابنة</option>
+                    <option value="father" {% if form.get('relationship') == 'father' %}selected{% endif %}>والد</option>
+                    <option value="mother" {% if form.get('relationship') == 'mother' %}selected{% endif %}>والدة</option>
+                    <option value="other" {% if form.get('relationship') == 'other' %}selected{% endif %}>أخرى</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>الجنس</label>
+                <div style="display:flex; gap:15px;">
+                    <label>
+                        <input type="radio" name="gender" value="M"
+                               {% if form.get('gender', 'M') == 'M' %}checked{% endif %}>
+                        ذكر
+                    </label>
+                    <label>
+                        <input type="radio" name="gender" value="F"
+                               {% if form.get('gender') == 'F' %}checked{% endif %}>
+                        أنثى
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label for="birthdate">تاريخ الميلاد</label>
+                <input type="date" id="birthdate" name="birthdate"
+                       value="{{ form.get('birthdate', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="religion">الديانة</label>
+                <input type="text" id="religion" name="religion"
+                       value="{{ form.get('religion', '') }}">
+            </div>
+<div class="form-row">
+    <label for="category">الفئة</label>
+    <select id="category" name="category">
+        <option value="">-- اختر --</option>
+        <option value="طالب" {% if form.get('category') == 'طالب' %}selected{% endif %}>طالب</option>
+        <option value="ربة منزل" {% if form.get('category') == 'ربة منزل' %}selected{% endif %}>ربة منزل</option>
+        <option value="موظف" {% if form.get('category') == 'موظف' %}selected{% endif %}>موظف</option>
+    </select>
+</div>
+
+
+
+            <div class="form-row">
+                <label for="patient_file_no">الرقم الطبي / رقم ملف المريض</label>
+                <input type="text" id="patient_file_no" name="patient_file_no"
+                       value="{{ form.get('patient_file_no', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="insurance_grade">درجة التأمين (إن وجدت)</label>
+                <input type="text" id="insurance_grade" name="insurance_grade"
+                       value="{{ form.get('insurance_grade', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="weight">الوزن (كجم)</label>
+                <input type="number" step="0.1" id="weight" name="weight"
+                       value="{{ form.get('weight', '') }}">
+            </div>
+        </div>
+
+        <!-- يمكن إضافة أقسام أخرى لاحقاً إذا احتجت -->
+
+        <div class="form-actions">
+            <button type="submit" class="submit-button">حفظ وإرسال الطلب</button>
+            <a href="{{ url_for('list_companies') }}" class="cancel-link">مسح / إلغاء</a>
+        </div>
+        <p class="form-footer-note">
+            سيتم إرسال طلب وثيقة التأمين العائلية إلكترونياً لشركة التأمين، وستتلقى إشعاراً بعد المراجعة.
+        </p>
+    </form>
+</div>
+
+<style>
+.policy-holder-container { max-width: 900px; margin: 20px auto; padding: 20px; background: #e0f3ff; border-radius: 8px; }
+.policy-holder-header { text-align: center; margin-bottom: 25px; }
+.policy-holder-image { max-width: 100%; height: auto; border-radius: 8px; }
+.selected-policy { margin-top: 10px; font-size: 1.1rem; color: #003366; }
+.section-box { border: 1px solid #c0d6e4; padding: 15px 20px; margin-bottom: 20px; background: #f5fbff; }
+.section-box h3 { margin-top: 0; margin-bottom: 15px; font-size: 1.1rem; color: #003366; }
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; margin-bottom: 4px; font-weight: bold; }
+.form-row input,
+.form-row select { width: 100%; padding: 8px 10px; border: 1px solid #ccd4dd; border-radius: 4px; font-size: 0.95rem; }
+.form-actions { text-align: center; margin-top: 25px; }
+.submit-button { background-color: #007bff; color: #fff; border: none; padding: 10px 30px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.cancel-link { margin-right: 15px; color: #800080; text-decoration: underline; }
+.form-footer-note { text-align: center; margin-top: 10px; font-size: 0.9rem; }
+.alert-danger { background-color: #f8d7da; border: 1px solid #f5c2c7; color: #842029; padding: 10px; max-width: 900px; margin: 10px auto; }
+</style>
+{% endblock %}

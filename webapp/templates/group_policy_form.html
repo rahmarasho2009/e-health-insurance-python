@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}طلب وثيقة تأمين جماعي{% endblock %}
+
+{% block content %}
+<div class="policy-holder-container">
+    <div class="policy-holder-header">
+        <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}" alt="شركة / مجموعة" class="policy-holder-image">
+        <div>
+            {% if policy_name %}
+            <p class="selected-policy"><strong>{{ policy_name }}</strong></p>
+            {% endif %}
+            <h2>طلب وثيقة تأمين جماعي</h2>
+        </div>
+    </div>
+
+    {% if errors %}
+    <div class="alert-danger">
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <!-- بيانات التسجيل (رقم / تاريخ السجل) -->
+        <div class="section-box">
+            <h3>بيانات التسجيل</h3>
+
+            <div class="form-row">
+                <label for="registration_number">رقم السجل</label>
+                <input type="text" id="registration_number" name="registration_number"
+                       value="{{ form.get('registration_number', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="registration_date">تاريخ بدء السجل</label>
+                <input type="date" id="registration_date" name="registration_date"
+                       value="{{ form.get('registration_date', '') }}">
+            </div>
+        </div>
+
+        <!-- بيانات الشركة / الجهة -->
+        <div class="section-box">
+            <h3>بيانات الشركة / الجهة</h3>
+
+            <div class="form-row">
+                <label for="policyholder_name">اسم الشركة / المؤسسة *</label>
+                <input type="text" id="policyholder_name" name="policyholder_name"
+                       value="{{ form.get('policyholder_name', '') }}" required>
+            </div>
+
+            <div class="form-row">
+                <label for="company_activity">طبيعة نشاط الشركة</label>
+                <input type="text" id="company_activity" name="company_activity"
+                       value="{{ form.get('company_activity', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="company_address">عنوان الشركة</label>
+                <input type="text" id="company_address" name="company_address"
+                       value="{{ form.get('company_address', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="city">المدينة</label>
+                <input type="text" id="city" name="city"
+                       value="{{ form.get('city', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="po_box">ص.ب / الرمز البريدي</label>
+                <input type="text" id="po_box" name="po_box"
+                       value="{{ form.get('po_box', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="phone">هاتف الشركة</label>
+                <input type="text" id="phone" name="phone"
+                       value="{{ form.get('phone', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="fax">فاكس</label>
+                <input type="text" id="fax" name="fax"
+                       value="{{ form.get('fax', '') }}">
+            </div>
+        </div>
+
+        <!-- بيانات مسؤول التواصل -->
+        <div class="section-box">
+            <h3>بيانات مسؤول التواصل</h3>
+
+            <div class="form-row">
+                <label for="contact_person">اسم الشخص المسؤول</label>
+                <input type="text" id="contact_person" name="contact_person"
+                       value="{{ form.get('contact_person', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="contact_position">الوظيفة</label>
+                <input type="text" id="contact_position" name="contact_position"
+                       value="{{ form.get('contact_position', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="contact_mobile">رقم الجوال</label>
+                <input type="text" id="contact_mobile" name="contact_mobile"
+                       value="{{ form.get('contact_mobile', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="contact_phone">هاتف المكتب</label>
+                <input type="text" id="contact_phone" name="contact_phone"
+                       value="{{ form.get('contact_phone', '') }}">
+            </div>
+
+            <div class="form-row">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email"
+                       value="{{ form.get('email', '') }}">
+            </div>
+        </div>
+
+        <!-- بيانات المجموعة / الموظفين -->
+        <div class="section-box">
+            <h3>بيانات المجموعة</h3>
+
+            <div class="form-row">
+                <label for="employees_count">إجمالي عدد الموظفين المتوقع</label>
+                <input type="number" id="employees_count" name="employees_count"
+                       value="{{ form.get('employees_count', '') }}" min="5">
+            </div>
+
+            <div class="form-row">
+                <label for="insurance_grade">درجة التأمين المطلوبة</label>
+                <input type="text" id="insurance_grade" name="insurance_grade"
+                       value="{{ form.get('insurance_grade', '') }}">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-button">حفظ وإرسال الطلب</button>
+            <a href="{{ url_for('list_companies') }}" class="cancel-link">مسح / إلغاء</a>
+        </div>
+        <p class="form-footer-note">
+            سيتم إرسال طلب وثيقة التأمين الجماعي إلكترونياً لشركة التأمين، وستتلقى إشعاراً بعد المراجعة.
+        </p>
+    </form>
+</div>
+
+<style>
+.policy-holder-container { max-width: 900px; margin: 20px auto; padding: 20px; background: #e0f3ff; border-radius: 8px; }
+.policy-holder-header { text-align: center; margin-bottom: 25px; }
+.policy-holder-image { max-width: 100%; height: auto; border-radius: 8px; }
+.selected-policy { margin-top: 10px; font-size: 1.1rem; color: #003366; }
+.section-box { border: 1px solid #c0d6e4; padding: 15px 20px; margin-bottom: 20px; background: #f5fbff; }
+.section-box h3 { margin-top: 0; margin-bottom: 15px; font-size: 1.1rem; color: #003366; }
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; margin-bottom: 4px; font-weight: bold; }
+.form-row input,
+.form-row select { width: 100%; padding: 8px 10px; border: 1px solid #ccd4dd; border-radius: 4px; font-size: 0.95rem; }
+.form-actions { text-align: center; margin-top: 25px; }
+.submit-button { background-color: #007bff; color: #fff; border: none; padding: 10px 30px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+.cancel-link { margin-right: 15px; color: #800080; text-decoration: underline; }
+.form-footer-note { text-align: center; margin-top: 10px; font-size: 0.9rem; }
+.alert-danger { background-color: #f8d7da; border: 1px solid #f5c2c7; color: #842029; padding: 10px; max-width: 900px; margin: 10px auto; }
+</style>
+{% endblock %}

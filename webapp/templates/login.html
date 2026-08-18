@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-panel">
+
+        <div class="login-left">
+            <img src="{{ url_for('static', filename='img/link_logo_header_small.png') }}" alt="Logo" class="login-logo-img">
+        </div>
+
+        <div class="login-right">
+            <h2 class="login-title">Login ......</h2>
+
+            <p class="login-welcome-text">
+                welcome to Link internet transaction service<br>
+                Please enter your <strong>username</strong> and <strong>password</strong>
+            </p>
+
+            {% if error %}
+                <div class="login-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('login') }}" class="login-form">
+                <div class="form-row">
+                    <label for="username">User name</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">login</button>
+                    <button type="reset">clear</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

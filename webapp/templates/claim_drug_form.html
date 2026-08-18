@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Drug claim{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Drug claim form</h1>
+      <p>Treatment claims – drug</p>
+    </div>
+
+    {% if errors %}
+      {% for error in errors %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+      <div class="section">
+        <div class="section-title">Patient & claim data</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Patient file number</label>
+            <input type="text" name="patient_file_no"
+                   value="{{ form.get('patient_file_no','') }}">
+          </div>
+          <div class="field">
+            <label>Company</label>
+            <input type="text" name="company"
+                   value="{{ form.get('company','') }}">
+          </div>
+          <div class="field">
+            <label>Incur degree</label>
+            <input type="text" name="incur_degree"
+                   value="{{ form.get('incur_degree','') }}">
+          </div>
+          <div class="field">
+            <label>Payer</label>
+            <input type="text" name="payer"
+                   value="{{ form.get('payer','') }}">
+          </div>
+          <div class="field">
+            <label>Doctor code</label>
+            <input type="text" name="doctor_code"
+                   value="{{ form.get('doctor_code','') }}">
+          </div>
+          <div class="field">
+            <label>Doctor name</label>
+            <input type="text" name="doctor_name"
+                   value="{{ form.get('doctor_name','') }}">
+          </div>
+          <div class="field">
+            <label>Deduction percent (%)</label>
+            <input type="number" step="0.01" name="deduction_percent"
+                   value="{{ form.get('deduction_percent','0') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Prescription</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Drug code</label>
+            <input type="text" name="dru_code"
+                   value="{{ form.get('dru_code','') }}">
+          </div>
+          <div class="field">
+            <label>Description</label>
+            <input type="text" name="drug_description"
+                   value="{{ form.get('drug_description','') }}">
+          </div>
+          <div class="field">
+            <label>Dosage</label>
+            <input type="text" name="dosage"
+                   value="{{ form.get('dosage','') }}">
+          </div>
+          <div class="field">
+            <label>Frequency of intake</label>
+            <input type="text" name="freq_intake"
+                   value="{{ form.get('freq_intake','') }}">
+          </div>
+          <div class="field">
+            <label>Duration</label>
+            <input type="text" name="duration"
+                   value="{{ form.get('duration','') }}">
+          </div>
+          <div class="field">
+            <label>Insurance card expiry</label>
+            <input type="text" name="ins_card_expiry"
+                   value="{{ form.get('ins_card_expiry','') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Amounts</div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Qty</label>
+            <input type="number" step="1" name="qty"
+                   value="{{ form.get('qty','1') }}">
+          </div>
+          <div class="field">
+            <label>Gross</label>
+            <input type="number" step="0.01" name="gross"
+                   value="{{ form.get('gross','0') }}">
+          </div>
+          <div class="field">
+            <label>Discount</label>
+            <input type="number" step="0.01" name="discount"
+                   value="{{ form.get('discount','0') }}">
+          </div>
+          <div class="field">
+            <label>Amount</label>
+            <input type="number" step="0.01" name="amount"
+                   value="{{ form.get('amount','0') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="{{ url_for('approvals_home') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Submit drug claim</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

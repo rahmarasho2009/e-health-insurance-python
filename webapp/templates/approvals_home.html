@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Approval submission{% endblock %}
+
+{% block content %}
+<div class="main-layout">
+
+  <nav class="side-buttons">
+    <a href="{{ url_for('eligibility_form') }}" class="side-btn">Eligibility</a>
+    <a href="{{ url_for('approvals_home') }}" class="side-btn active">Approval submission</a>
+    <a href="{{ url_for('approval_enquiry_form') }}" class="side-btn">Approval enquiry</a>
+    <a href="{{ url_for('claim_select_type') }}" class="side-btn">Claims</a>
+  </nav>
+
+  <div class="content-area">
+    <div class="approval-page" style="text-align:center;">
+      <div class="approval-card">
+        <div class="approval-header">
+          <h1 style="margin-bottom:10px;">Medical Approvals Portal</h1>
+          <p>Please choose the required approval type</p>
+        </div>
+
+        <div class="approval-types-grid" style="margin-top:20px;">
+          <a class="approval-type-box"
+             href="{{ url_for('approval_new', approval_type='OUT') }}">
+            Out‑patient approval
+          </a>
+          <a class="approval-type-box"
+             href="{{ url_for('approval_new', approval_type='IN') }}">
+            In‑patient approval
+          </a>
+          <a class="approval-type-box"
+             href="{{ url_for('approval_new', approval_type='DENTAL') }}">
+            Dental approval
+          </a>
+          <a class="approval-type-box"
+             href="{{ url_for('approval_new', approval_type='OPTICAL') }}">
+            Optical approval
+          </a>
+          <a class="approval-type-box"
+             href="{{ url_for('approval_new', approval_type='DELIVERY') }}">
+            Delivery / Maternity approval
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

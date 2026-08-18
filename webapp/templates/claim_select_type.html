@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}New claim{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>New claim</h1>
+      <p>Select claim type</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <a href="{{ url_for('claim_new_treatment') }}" class="btn btn-primary" style="width:100%;">
+          Treatment claim
+        </a>
+      </div>
+      <div class="field">
+        <a href="{{ url_for('claim_new_drug') }}" class="btn btn-secondary" style="width:100%;">
+          Drug claim
+        </a>
+      </div>
+    </div>
+
+    <div class="actions" style="margin-top: 20px;">
+<a href="{{ url_for('claim_select_type') }}">claims</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Approval Summary{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Approval Summary</h1>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Approval Summary</div>
+      <p>Patient Name: <strong>{{ patient_name }}</strong></p>
+      <p>Patient File Number: <strong>{{ patient_file_no }}</strong></p>
+      <p>Member ID: <strong>{{ member_id_val }}</strong></p>
+    </div>
+
+    {% if rows %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Approval number</th>
+            <th>Approval status</th>
+            <th>Policy number</th>
+            <th>Approval date/time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r[0] }}</td>
+              <td>
+                {% if r[1]|lower == 'approved' %}
+                  APPROVED
+                {% elif r[1]|lower == 'rejected' %}
+                  REJECTED
+                {% else %}
+                  {{ r[1] }}
+                {% endif %}
+              </td>
+              <td>{{ r[2] }}</td>
+              <td>{{ r[3] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="alert alert-warning">No records found.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Optical Approval{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Optical Approval (Out‑patient)</h1>
+      <p>Optical approval submission form</p>
+    </div>
+
+    {% if errors %}
+      {% for error in errors %}
+      <div class="alert alert-danger">
+        {{ error }}
+      </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+      <!-- Basic patient data -->
+      <div class="section">
+        <div class="section-title">Basic patient data</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Patient file number *</label>
+            <input type="text" name="patient_file_no"
+                   value="{{ form.get('patient_file_no','') }}" required>
+          </div>
+          <div class="field">
+            <label>Member ID *</label>
+            <input type="text" name="member_id"
+                   value="{{ form.get('member_id','') }}" required>
+          </div>
+          <div class="field">
+            <label>Policy number *</label>
+            <input type="text" name="policy_number"
+                   value="{{ form.get('policy_number','') }}" required>
+          </div>
+
+          <div class="field">
+            <label>Transaction type</label>
+            <input type="text" name="transaction_type"
+                   value="{{ form.get('transaction_type','') }}">
+          </div>
+          <div class="field">
+            <label>Visit type</label>
+            <input type="text" name="visit_type"
+                   value="{{ form.get('visit_type','') }}">
+          </div>
+          <div class="field">
+            <label>Department</label>
+            <input type="text" name="department"
+                   value="{{ form.get('department','') }}">
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient & physician data -->
+      <div class="section">
+        <div class="section-title">Patient & physician data</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Gender</label>
+            <select name="gender">
+              <option value="">-- select --</option>
+              <option value="M" {% if form.get('gender') == 'M' %}selected{% endif %}>Male</option>
+              <option value="F" {% if form.get('gender') == 'F' %}selected{% endif %}>Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Age</label>
+            <input type="number" name="age"
+                   value="{{ form.get('age','') }}">
+          </div>
+          <div class="field">
+            <label>Nationality</label>
+            <input type="text" name="nationality"
+                   value="{{ form.get('nationality','') }}">
+          </div>
+
+          <div class="field">
+            <label>Physician code</label>
+            <input type="text" name="physician_code"
+                   value="{{ form.get('physician_code','') }}">
+          </div>
+          <div class="field">
+            <label>Physician ID</label>
+            <input type="text" name="physician_id"
+                   value="{{ form.get('physician_id','') }}">
+          </div>
+          <div class="field">
+            <label>Physician category</label>
+            <input type="text" name="physician_category"
+                   value="{{ form.get('physician_category','') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Optical data</div>
+        <div class="subsection-title">Right eye</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Near – SPHERE</label>
+            <input type="text" name="re_near_sphere" value="{{ form.get('re_near_sphere','') }}">
+          </div>
+          <div class="field">
+            <label>Near – CYLINDER</label>
+            <input type="text" name="re_near_cylinder" value="{{ form.get('re_near_cylinder','') }}">
+          </div>
+          <div class="field">
+            <label>Distance – SPHERE</label>
+            <input type="text" name="re_dist_sphere" value="{{ form.get('re_dist_sphere','') }}">
+          </div>
+          <div class="field">
+            <label>Distance – CYLINDER</label>
+            <input type="text" name="re_dist_cylinder" value="{{ form.get('re_dist_cylinder','') }}">
+          </div>
+        </div>
+
+        <div class="subsection-title">Left eye</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Near – SPHERE</label>
+            <input type="text" name="le_near_sphere" value="{{ form.get('le_near_sphere','') }}">
+          </div>
+          <div class="field">
+            <label>Near – CYLINDER</label>
+            <input type="text" name="le_near_cylinder" value="{{ form.get('le_near_cylinder','') }}">
+          </div>
+          <div class="field">
+            <label>Distance – SPHERE</label>
+            <input type="text" name="le_dist_sphere" value="{{ form.get('le_dist_sphere','') }}">
+          </div>
+          <div class="field">
+            <label>Distance – CYLINDER</label>
+            <input type="text" name="le_dist_cylinder" value="{{ form.get('le_dist_cylinder','') }}">
+          </div>
+        </div>
+      </div>
+
+      <!-- تشخيص، cost, service, notes: انسخ من out-patient كما هي -->
+
+      <!-- قسم مواصفات العدسات regular lenses specification code -->
+      <div class="section">
+        <div class="section-title">Regular lenses specification code</div>
+        <div class="grid-3">
+          <div class="field">
+            <label><input type="checkbox" name="opt_multi_coated" {% if form.get('opt_multi_coated') %}checked{% endif %}> Multi‑coated</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_anti_reflect" {% if form.get('opt_anti_reflect') %}checked{% endif %}> Anti‑reflecting coating</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_anti_scratch" {% if form.get('opt_anti_scratch') %}checked{% endif %}> Anti‑Scratch</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_safety_thickness" {% if form.get('opt_safety_thickness') %}checked{% endif %}> Safety thickness</label>
+          </div>
+
+          <div class="field">
+            <label><input type="checkbox" name="opt_varilux" {% if form.get('opt_varilux') %}checked{% endif %}> Varilux</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_lenticular" {% if form.get('opt_lenticular') %}checked{% endif %}> Lenticular</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_photosensitive" {% if form.get('opt_photosensitive') %}checked{% endif %}> Photosensitive</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_aspheric" {% if form.get('opt_aspheric') %}checked{% endif %}> Aspheric</label>
+          </div>
+
+          <div class="field">
+            <label><input type="checkbox" name="opt_light" {% if form.get('opt_light') %}checked{% endif %}> Light</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_medium" {% if form.get('opt_medium') %}checked{% endif %}> Medium</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_dark" {% if form.get('opt_dark') %}checked{% endif %}> Dark</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_colored" {% if form.get('opt_colored') %}checked{% endif %}> Colored</label>
+          </div>
+
+          <div class="field">
+            <label><input type="checkbox" name="opt_single_vision" {% if form.get('opt_single_vision') %}checked{% endif %}> Single vision</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_bifocal" {% if form.get('opt_bifocal') %}checked{% endif %}> Bifocal</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_high_index" {% if form.get('opt_high_index') %}checked{% endif %}> High index</label>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" name="opt_not_applicable" {% if form.get('opt_not_applicable') %}checked{% endif %}> Not applicable</label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top: 15px;">
+          <label>Provider additional detailed information</label>
+          <input type="text" name="opt_additional_info" value="{{ form.get('opt_additional_info','') }}">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Submit approval request</button>
+        <a href="{{ url_for('approvals_home') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

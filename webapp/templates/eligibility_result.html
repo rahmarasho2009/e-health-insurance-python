@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}نتيجة الأهلية{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Eligibility Result</h1>
+    </div>
+
+    <div class="section">
+      <div class="section-title">طلب الوثيقة المرتبط</div>
+      <p>رقم الطلب: <strong>{{ application_id }}</strong></p>
+      <p>رقم الوثيقة: <strong>{{ policy_id }}</strong></p>
+      <p>ملف المريض: <strong>{{ patient_file_no }}</strong></p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">قرار الأهلية</div>
+      {% if is_eligible %}
+        <div class="alert alert-success">
+          ✅ المريض مؤهل للعلاج
+        </div>
+      {% else %}
+        <div class="alert alert-danger">
+          ❌ المريض غير مؤهل للعلاج
+        </div>
+      {% endif %}
+      <p>{{ reason }}</p>
+    </div>
+
+    {% if is_eligible %}
+    <div class="actions">
+<a href="{{ url_for('approvals_home') }}"
+   class="btn btn-success">
+  الذهاب إلى شاشة الموافقات
+</a>
+    </div>
+    {% endif %}
+
+    <div class="actions">
+      <a href="{{ url_for('eligibility_form') }}" class="btn btn-secondary">
+        فحص أهلية جديد
+      </a>
+      <a href="{{ url_for('approvals_home') }}" class="btn btn-light">
+        الرئيسية
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

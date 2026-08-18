@@ -1,0 +1,912 @@
+/* إعدادات عامة للصفحة */
+body {
+    background-color: #f3f6fb;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+/* تصميم شاشة الدخول مثل النموذج */
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.login-panel {
+    display: flex;
+    width: 520px;
+    min-height: 360px;
+    background: linear-gradient(to bottom, #e4f7ff, #cdefff);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    direction: ltr;
+}
+
+/* العمود الأزرق اليسار */
+.login-left {
+    width: 140px;
+    background: linear-gradient(to bottom, #3eb3d9, #0c90b8);
+    color: #ffffff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 24px;
+    font-weight: bold;
+}
+
+/* الجزء الأيمن */
+.login-right {
+    flex: 1;
+    padding: 24px 32px;
+    background: linear-gradient(to bottom, #f5fcff, #dff2ff);
+}
+
+.login-title {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    color: #004c7f;
+}
+
+.login-welcome-text {
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 24px;
+}
+
+/* النموذج */
+.login-form .form-row {
+    margin-bottom: 18px;
+}
+
+.login-form label {
+    display: inline-block;
+    width: 90px;
+    font-size: 12px;
+    color: #333333;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    padding: 6px 8px;
+    border: 1px solid #8cc4d4;
+    border-radius: 3px;
+    min-width: 220px;
+    background-color: #e2f6fb;
+}
+
+.form-actions {
+    margin-top: 24px;
+    text-align: left;
+}
+
+.form-actions button {
+    min-width: 70px;
+    margin-right: 16px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #1976d2;
+    background: linear-gradient(to bottom, #e1f5fe, #81d4fa);
+    color: #003c5f;
+    cursor: pointer;
+}
+.hero-photo {
+    margin: 20px auto 30px auto;
+    text-align: center;
+}
+
+.hero-photo img {
+    display: block;
+    margin: 0 auto;
+    max-width: 70%;        /* تحكم في عرض الصورة */
+    max-height: 420px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.form-actions button:hover {
+    background: linear-gradient(to bottom, #b3e5fc, #4fc3f7);
+}
+
+/* رسالة الخطأ */
+.login-error {
+    margin-bottom: 12px;
+    color: #b71c1c;
+    font-size: 12px;
+}
+
+/* ---------- تصميم الشاشة الرئيسية ---------- */
+
+.main-layout {
+    display: flex;
+    margin: 24px auto;
+    max-width: 960px;
+    min-height: 420px;
+    background-color: #0288d1;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    direction: ltr;
+}
+
+/* بلوك الصورة والقائمة اليسرى */
+.side-menu-panel {
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-image {
+    height: 90px;
+    background: linear-gradient(to bottom, #3eb3d9, #0c90b8);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.side-buttons {
+    padding: 0;
+    margin: 0;
+}
+
+.side-btn {
+    display: block;
+    background: linear-gradient(to bottom, #e4f7ff, #b0e0ff);
+    color: #003c5f;
+    text-decoration: none;
+    padding: 10px 8px;
+    border-bottom: 1px solid #90c3e0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.side-btn:hover {
+    background: linear-gradient(to bottom, #cfeeff, #8fd0ff);
+}
+
+/* اللوحة اليمنى */
+.main-panel {
+    flex: 1;
+    padding: 14px 18px;
+    background-color: #0288d1;
+    color: #ffffff;
+}
+
+/* أزرار أعلى اليمين */
+.top-buttons-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.top-btn {
+    min-width: 90px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #1976d2;
+    background: linear-gradient(to bottom, #e1f5fe, #81d4fa);
+    color: #003c5f;
+    cursor: pointer;
+}
+
+.top-btn:hover {
+    background: linear-gradient(to bottom, #b3e5fc, #4fc3f7);
+}
+
+/* الشريط الترحيبي */
+.welcome-strip {
+    background: linear-gradient(to bottom, #e4f7ff, #c0e4ff);
+    color: #003c5f;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.welcome-strip .user-name {
+    font-weight: bold;
+}
+
+/* نص الترحيب الرئيسي داخل المساحة الأزرق */
+.main-greeting {
+    margin-top: 20px;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* رأس الموقع */
+.site-header {
+    background-color: #1a237e;
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+/* شريط علوي بسيط للروابط */
+.top-nav a {
+    color: #bbdefb;
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+.top-nav a:hover {
+    text-decoration: underline;
+}
+
+/* منطقة المحتوى الأساسية */
+.page-content {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 16px;
+    background-color: #f7e4f7;   /* بنك فاتح بدل الأبيض */
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* تنسيق افتراضي للنماذج */
+form {
+    margin-top: 16px;
+}
+
+form label {
+    display: inline-block;
+    min-width: 90px;
+    margin-bottom: 4px;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    padding: 6px 8px;
+    border: 1px solid #b0bec5;
+    border-radius: 4px;
+    min-width: 220px;
+}
+
+/* الأزرار */
+form button,
+input[type="submit"],
+button {
+    padding: 6px 16px;
+    border-radius: 4px;
+    border: none;
+    background-color: #1a237e;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+form button:hover,
+input[type="submit"]:hover,
+button:hover {
+    background-color: #283593;
+}
+
+.policy-form {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #e6f5ff;
+    border-radius: 10px;
+}
+.policy-form label {
+    display: block;
+    margin-top: 8px;
+}
+.policy-form input,
+.policy-form select {
+    width: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+}
+.policy-form-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f5fbff;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.15);
+    direction: rtl;
+    text-align: right;
+}
+
+.policy-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 8px 12px;
+}
+
+.policy-form label {
+    font-size: 13px;
+}
+
+.policy-form input,
+.policy-form select {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.policy-form-buttons {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.page-title {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #002060;
+    font-size: 22px;
+}
+
+/* حاوية الاستمارة */
+.policy-form-container {
+    max-width: 1150px;
+    margin: 20px auto 40px auto;
+    padding: 20px 25px;
+    background-color: #f5fbff;
+    border-radius: 8px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.12);
+    direction: rtl;
+    text-align: right;
+}
+
+/* شبكة الحقول */
+.policy-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-column-gap: 12px;
+    grid-row-gap: 6px;
+    align-items: center;
+}
+
+.policy-form label {
+    font-size: 13px;
+    color: #333333;
+    margin-bottom: 2px;
+}
+
+.policy-form input,
+.policy-form select {
+    width: 100%;
+    padding: 4px 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* حقول تمتد على كامل الصف */
+.policy-form .full-row {
+    grid-column: 1 / -1;
+}
+
+/* أزرار أسفل النموذج */
+.policy-form-buttons {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.policy-form-buttons .btn-primary,
+.policy-form-buttons .btn-secondary {
+    min-width: 90px;
+    padding: 6px 16px;
+    margin: 0 5px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.policy-form-buttons .btn-primary {
+    background-color: #003399;
+    color: #ffffff;
+}
+
+.policy-form-buttons .btn-secondary {
+    background-color: #cccccc;
+    color: #000000;
+}
+/* صندوق عام لكل النماذج الكبيرة */
+.form-container.wide-form {
+    width: 80%;                 /* أعرض من نموذج الأهلية */
+    max-width: 1100px;
+    margin: 40px auto;
+    background: linear-gradient(to bottom, #e9f6ff 0%, #bee3ff 35%, #9fd1f0 100%);
+    padding: 25px 35px 35px;
+    border-radius: 0;
+    border: 1px solid #4f90aa;
+    box-shadow: none;
+}
+
+/* صف فيه عدة أعمدة */
+.form-row.three-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 16px;              /* مسافة بين الحقول عرضيًا وعموديًا */
+    margin-bottom: 10px;
+}
+
+.form-row.three-cols .field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row.three-cols label {
+    font-size: 13px;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.form-row.three-cols input,
+.form-row.three-cols select {
+    padding: 5px 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* أزرار أسفل الصندوق مثل نموذج العضوية */
+.form-container.wide-form .form-actions {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.form-container.wide-form .form-actions button {
+    min-width: 90px;
+    padding: 5px 18px;
+    margin: 0 6px;
+    border-radius: 3px;
+    border: 1px solid #4f90aa;
+    background: linear-gradient(to bottom, #ffffff 0%, #d7ecff 40%, #bcd8f0 100%);
+    color: #000000;
+}
+
+/* ===== Eligibility form layout ===== */
+
+.form-container {
+    width: 600px;
+    margin: 40px auto;
+    /* خلفية متدرّجة بدل الأبيض */
+    background: linear-gradient(to bottom, #d9f3ff 0%, #8cc6dd 40%, #61a7c5 100%);
+    padding: 25px 30px;
+    border-radius: 0;              /* في التصميم الحواف تقريبًا حادة */
+    box-shadow: none;              /* يمكن إزالة الظل ليشبه النموذج أكثر */
+    border: 1px solid #4f90aa;     /* إطار بسيط */
+}
+
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #002060;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-row label {
+    width: 160px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-actions {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.form-actions button {
+    min-width: 90px;
+    padding: 5px 18px;
+    border-radius: 3px;
+    border: 1px solid #4f90aa;
+    background: linear-gradient(to bottom, #ffffff 0%, #d7ecff 40%, #bcd8f0 100%);
+    color: #000000;
+}
+
+.table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.table th,
+.table td {
+    border: 1px solid #c5cae9;
+    padding: 8px 10px;
+    text-align: right;
+}
+
+.table thead {
+    background-color: #e8eaf6;
+    font-weight: bold;
+}
+
+/* صفحة بوابة الشركة */
+
+.company-landing {
+    direction: rtl;
+    text-align: right;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+/* الهيدر العلوي */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #ffe6ee, #ffffff);
+    border-radius: 10px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-text h1 {
+    margin: 0 0 0.5rem 0;
+    color: #143b6b; /* أزرق غامق قريب من الهوية */
+}
+
+.hero-subtitle {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+.hero-graphic img.company-logo {
+    max-width: 200px;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+
+/* كروت الرؤية/الرسالة/القيم/الابتكار */
+
+.company-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.highlight-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.highlight-card h3 {
+    margin-top: 0;
+    color: #143b6b;
+    font-size: 1rem;
+}
+
+/* خطوات الاشتراك */
+
+.steps {
+    margin-bottom: 1.8rem;
+}
+
+.steps h2 {
+    margin-bottom: 0.5rem;
+    color: #143b6b;
+}
+
+.steps ol {
+    padding-right: 1.2rem;
+    margin: 0;
+}
+
+/* البرامج والوثائق */
+
+.products-section {
+    margin-top: 1.5rem;
+}
+
+.product-block {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.product-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #143b6b;
+}
+
+.product-chip {
+    font-size: 0.85rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #edf5ff;
+    color: #143b6b;
+}
+
+.product-desc {
+    margin: 0.4rem 0 0.9rem 0;
+    color: #555;
+}
+
+/* بطاقات الوثائق */
+
+.policies-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.policy-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 260px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    border-top: 3px solid #ff6b8b; /* لون وردي قريب من هوية الشركة */
+}
+
+.policy-name {
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+}
+
+.policy-type,
+.policy-price,
+.policy-members {
+    margin: 0.2rem 0;
+    font-size: 0.9rem;
+}
+
+.policy-price span {
+    font-weight: bold;
+    color: #143b6b;
+}
+
+/* زر التقديم */
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* نصوص ثانوية */
+
+.muted {
+    color: #777;
+    font-style: italic;
+}
+
+.company-landing body {
+    background-color: #eef4ff;  /* بنك/أزرق فاتح أوضح من السابق */
+}
+
+ .company-landing {
+    background-color: #f7e4f7;   /* نفس درجة البنك الفاتح */
+    border-radius: 12px;
+}
+
+
+.approval-page {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.approval-card {
+  width: 100%;
+  max-width: 1100px;
+  background: #0d8bd6;
+  border-radius: 10px;
+  padding: 24px 28px;
+  color: #111;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.approval-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.approval-header p {
+  text-align: center;
+  margin: 0 0 18px 0;
+  font-size: 15px;
+}
+
+.approval-types-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.approval-type-box {
+  min-width: 220px;
+  background: #e8f5ff;
+  color: #083a57;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.approval-type-box:hover {
+  background: #cfeeff;
+  transform: translateY(-1px);
+}
+
+.side-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-btn {
+  display: block;
+  padding: 10px 14px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+
+
+.doc-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    padding: 20px 0;
+}
+
+.doc-wrapper {
+    width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(#f8dff0, #e7f5ff);
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.doc-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.doc-banner {
+    width: 100%;
+    max-width: 760px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cfd8e3;
+}
+
+.doc-card {
+    background: linear-gradient(#e6f7ff, #d7eef9);
+    border: 1px solid #c7dbe6;
+    padding: 18px 24px 22px;
+}
+
+.doc-section-title {
+    font-weight: bold;
+    font-size: 20px;
+    text-align: right;
+    color: #1e3a8a;
+    margin-bottom: 16px;
+}
+
+.form-grid-rtl {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px 16px;
+    align-items: center;
+}
+
+.form-grid-rtl label {
+    font-weight: bold;
+    color: #234;
+    text-align: right;
+}
+
+.form-grid-rtl input,
+.form-grid-rtl select {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #9cb7c8;
+    background: #fff;
+    border-radius: 3px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+}
+
+.login-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    background: transparent;
+    overflow: hidden;
+}
+
+.login-panel {
+    display: flex;
+    overflow: hidden;
+}
+
+.login-left {
+    width: 85px;
+    min-width: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    overflow: hidden;
+}
+
+.login-logo-img {
+    width: 62px;
+    height: 62px;
+    max-width: 62px;
+    max-height: 62px;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+.side-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.side-logo-img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+}

@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+{% block title %}Approval Summary{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Approval Summary Inquiry</h1>
+    </div>
+
+    {% if errors %}
+      {% for e in errors %}
+        <div class="alert alert-danger">{{ e }}</div>
+      {% endfor %}
+    {% endif %}
+
+<form method="POST" action="{{ url_for('approval_summary_form') }}">
+    <div class="section">
+        <div class="grid-4">
+          <div class="field">
+            <label>Member ID</label>
+            <input type="text" name="member_id"
+                   value="{{ form.get('member_id','') }}">
+          </div>
+          <div class="field">
+            <label>Policy</label>
+            <input type="text" name="policy_no"
+                   value="{{ form.get('policy_no','') }}">
+          </div>
+          <div class="field">
+            <label>Start date</label>
+            <input type="date" name="start_date"
+                   value="{{ form.get('start_date','') }}">
+          </div>
+          <div class="field">
+            <label>End date</label>
+            <input type="date" name="end_date"
+                   value="{{ form.get('end_date','') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" style="text-align:center;">
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+
+    {% if header %}
+      <div class="section">
+        <div class="section-title">Approval Summary</div>
+        <p>Patient Name: <strong>{{ header[0] }}</strong></p>
+        <p>Patient File Number: <strong>{{ header[1] }}</strong></p>
+        <p>Member ID: <strong>{{ header[2] }}</strong></p>
+      </div>
+    {% endif %}
+
+    {% if rows %}
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Approval number</th>
+            <th>Approval status</th>
+            <th>Policy number</th>
+            <th>Approval date/time</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r[0] }}</td>
+              <td>{{ r[1] }}</td>
+              <td>{{ r[2] }}</td>
+              <td>{{ r[3] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

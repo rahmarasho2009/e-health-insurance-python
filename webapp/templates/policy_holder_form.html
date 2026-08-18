@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}بيانات صاحب الوثيقة{% endblock %}
+
+{% block content %}
+
+<div class="policy-holder-container">
+
+    <div class="policy-holder-header">
+        <img src="{{ url_for('static', filename='img/family_doctor.jpg') }}"
+             alt="طبيب عائلة"
+             class="policy-holder-image">
+    </div>
+
+    {% if errors %}
+    <div class="alert-danger">
+        <ul>
+            {% for error in errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <!-- البيانات الشخصية -->
+        <div class="section-box">
+            <h3>البيانات الشخصية</h3>
+
+            <div class="form-row">
+                <label>اسم صاحب الوثيقة *</label>
+                <input type="text" name="policyholder_name"
+                       value="{{ form.policyholder_name if form else '' }}" required>
+            </div>
+
+            <div class="form-row">
+                <label>اسم الأم</label>
+                <input type="text" name="mother_name"
+                       value="{{ form.mother_name if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>الجنس</label>
+                <select name="gender">
+                    <option value="">-- اختر --</option>
+                    <option value="ذكر"
+                        {% if form and form.gender == "ذكر" %}selected{% endif %}>ذكر</option>
+                    <option value="أنثى"
+                        {% if form and form.gender == "أنثى" %}selected{% endif %}>أنثى</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>الحالة الاجتماعية</label>
+                <select name="marital_status">
+                    <option value="">-- اختر --</option>
+                    <option value="أعزب"
+                        {% if form and form.marital_status == "أعزب" %}selected{% endif %}>أعزب</option>
+                    <option value="متزوج"
+                        {% if form and form.marital_status == "متزوج" %}selected{% endif %}>متزوج</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label>تاريخ الميلاد</label>
+                <input type="date" name="birthdate"
+                       value="{{ form.birthdate if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>الرقم الوطني *</label>
+                <input type="text" name="national_id"
+                       value="{{ form.national_id if form else '' }}" required>
+            </div>
+        </div>
+
+        <!-- العنوان والعمل -->
+        <div class="section-box">
+            <h3>العنوان والعمل</h3>
+
+            <div class="form-row">
+                <label>الولاية / المنطقة</label>
+                <input type="text" name="state"
+                       value="{{ form.state if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>المدينة</label>
+                <input type="text" name="city"
+                       value="{{ form.city if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>العنوان</label>
+                <input type="text" name="address"
+                       value="{{ form.address if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>المهنة</label>
+                <input type="text" name="job"
+                       value="{{ form.job if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>جهة العمل</label>
+                <input type="text" name="employer"
+                       value="{{ form.employer if form else '' }}">
+            </div>
+        </div>
+
+        <!-- بيانات صحية واتصال -->
+        <div class="section-box">
+            <h3>بيانات صحية واتصال</h3>
+
+            <div class="form-row">
+                <label>درجة التأمين</label>
+                <input type="text" name="insurance_grade"
+                       value="{{ form.insurance_grade if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>الوزن (كجم)</label>
+                <input type="text" name="weight"
+                       value="{{ form.weight if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>الطول (سم)</label>
+                <input type="text" name="height"
+                       value="{{ form.height if form else '' }}">
+            </div>
+
+            <div class="form-row">
+                <label>الجوال *</label>
+                <input type="text" name="mobile"
+                       value="{{ form.mobile if form else '' }}" required>
+            </div>
+
+            <div class="form-row">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email"
+                       value="{{ form.email if form else '' }}">
+            </div>
+        </div>
+
+        <!-- أزرار الحفظ -->
+        <div class="form-actions">
+<a href="{{ url_for('list_companies') }}" class="cancel-link">إلغاء</a>
+            <button type="submit" class="submit-button">حفظ وإرسال</button>
+        </div>
+
+        <p class="form-footer-note">
+            سيتم إرسال طلب الوثيقة إلكترونياً لشركة التأمين، وستتلقى إشعاراً بعد المراجعة.
+        </p>
+
+    </form>
+
+</div>
+
+<style>
+.policy-holder-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #e0f3ff;
+    border-radius: 8px;
+}
+.policy-holder-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.policy-holder-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.section-box {
+    border: 1px solid #c0d6e4;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    background: #f5fbff;
+}
+.section-box h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    color: #003366;
+}
+.form-row {
+    margin-bottom: 12px;
+}
+.form-row label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+.form-row input,
+.form-row select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccd4dd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+.form-actions {
+    text-align: center;
+    margin-top: 25px;
+}
+.submit-button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.cancel-link {
+    margin-right: 15px;
+    color: #800080;
+    text-decoration: underline;
+}
+.form-footer-note {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    border: 1px solid #f5c2c7;
+    color: #842029;
+    padding: 10px;
+    max-width: 900px;
+    margin: 10px auto;
+}
+</style>
+
+{% endblock %}

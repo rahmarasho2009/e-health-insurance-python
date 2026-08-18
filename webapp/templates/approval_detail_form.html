@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Approval detail enquiry{% endblock %}
+
+{% block content %}
+<div class="main-layout">
+  <nav class="side-buttons">
+    <a href="{{ url_for('eligibility_form') }}" class="side-btn">Eligibility</a>
+    <a href="{{ url_for('approvals_home') }}" class="side-btn">Approval submission</a>
+    <a href="{{ url_for('approval_enquiry_form') }}" class="side-btn active">Approval enquiry</a>
+    <a href="{{ url_for('claim_select_type') }}" class="side-btn">Claims</a>
+  </nav>
+
+  <div class="content-area">
+    <div class="approval-page">
+      <div class="approval-card">
+        <div class="approval-header" style="text-align:center;">
+          <h1>Approval detail enquiry</h1>
+          <p>Enter the payer reference number to retrieve the approval status</p>
+        </div>
+
+        {% if errors %}
+          {% for e in errors %}
+            <div class="alert alert-danger">{{ e }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('approval_detail_form') }}">
+          <div class="section">
+            <div class="section-title">Approval Reference Number</div>
+            <div class="field">
+              <input type="text" name="payer_reference" value="{{ form.get('payer_reference', '') }}">
+            </div>
+          </div>
+
+          <div class="actions" style="text-align:center;">
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

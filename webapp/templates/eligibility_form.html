@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}طلب تأكيد الأهلية{% endblock %}
+
+{% block content %}
+<div class="approval-page">
+  <div class="approval-card">
+    <div class="approval-header">
+      <h1>Eligibility Request (Enter data)</h1>
+    </div>
+
+    {% if errors %}
+      {% for error in errors %}
+        <div class="alert alert-danger">{{ error }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+
+      <!-- الحقول المخفية لربط الأهلية بطلب الوثيقة والوثيقة نفسها -->
+      <input type="hidden" name="application_id" value="{{ application_id }}">
+      <input type="hidden" name="policy_id" value="{{ policy_id }}">
+
+      <div class="section">
+        <div class="section-title">Visit & payer data</div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Select payer</label>
+            <input type="text" name="payer"
+                   value="{{ form.get('payer','') }}">
+          </div>
+          <div class="field">
+            <label>TPA</label>
+            <input type="text" name="tpa"
+                   value="{{ form.get('tpa','') }}">
+          </div>
+          <div class="field">
+            <label>Visit date</label>
+            <input type="date" name="visit_date"
+                   value="{{ form.get('visit_date','') }}">
+          </div>
+          <div class="field">
+            <label>Visit time</label>
+            <input type="time" name="visit_time"
+                   value="{{ form.get('visit_time','') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Member & policy data</div>
+        <div class="grid-4">
+          <div class="field">
+            <label>Department ID</label>
+            <input type="text" name="department_id"
+                   value="{{ form.get('department_id','') }}">
+          </div>
+          <div class="field">
+            <label>Member ID</label>
+            <input type="text" name="member_id"
+                   value="{{ form.get('member_id','') }}">
+          </div>
+          <div class="field">
+            <label>Policy No</label>
+            <input type="text" name="policy_no"
+                   value="{{ form.get('policy_no','') }}">
+          </div>
+          <div class="field">
+            <label>Patient file number</label>
+            <input type="text" name="patient_file_no"
+                   value="{{ patient_file_no or form.get('patient_file_no','') }}">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Eligibility status (optional)</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Status</label>
+            <select name="eligibility_status">
+              <option value="">Select</option>
+              <option value="NOT_APPLICABLE"
+                {% if form.get('eligibility_status') == 'NOT_APPLICABLE' %}selected{% endif %}>
+                Not applicable
+              </option>
+              <option value="PENDING"
+                {% if form.get('eligibility_status') == 'PENDING' %}selected{% endif %}>
+                Pending
+              </option>
+              <option value="ELIGIBLE"
+                {% if form.get('eligibility_status') == 'ELIGIBLE' %}selected{% endif %}>
+                Eligible
+              </option>
+              <option value="NOT_ELIGIBLE"
+                {% if form.get('eligibility_status') == 'NOT_ELIGIBLE' %}selected{% endif %}>
+                Not eligible
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" style="text-align: center;">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a href="{{ url_for('approvals_home') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
